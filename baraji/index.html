@@ -369,7 +369,7 @@ h2.subtitle .icon { color: var(--sage); opacity: .85; }
   <!-- PAGE 0 : 일정 선택 -->
   <div class="page active" id="page-select">
     <div class="page-scroll">
-      <div class="kicker" data-editable-key="selectKicker">2026년 11월 군청년 바라지</div>
+      <div class="kicker" data-editable-key="selectKicker">군청년 바라지</div>
       <h1 class="title" data-editable-key="selectTitle">봉사 일정을<br>선택해 주세요</h1>
       <p class="lead" data-editable-key="selectLead">신청하신 봉사 유형과 날짜를 골라주시면, 그에 맞는 상세 정보를 안내드립니다.</p>
       <div id="optGroups"><p class="empty-note">⏳ 최신 일정을 불러오는 중입니다…</p></div>
@@ -462,7 +462,7 @@ h2.subtitle .icon { color: var(--sage); opacity: .85; }
   <div class="page" id="page-stay1">
     <div class="step-track">
       <div class="step-slide" data-step="0">
-        <h1 class="title"><span class="icon" id="icMoonStay1" style="font-size:20px; margin-right:6px;"></span><span data-editable-key="stay1Title">1박 2일 바라지 · 18일(수)–19일(목)</span></h1>
+        <h1 class="title"><span class="icon" id="icMoonStay1" style="font-size:20px; margin-right:6px;"></span><span data-editable-key="stay1Title">1박 2일 바라지</span></h1>
         <h2 class="subtitle" style="margin-top:6px;"><span class="icon" id="icHandStay1"></span><span data-editable-key="hdgHandStay1">이 봉사에서 우리가 하는 일</span></h2>
         <div class="card" id="stay1ActivityBox"></div>
       </div>
@@ -497,7 +497,7 @@ h2.subtitle .icon { color: var(--sage); opacity: .85; }
   <div class="page" id="page-stay2">
     <div class="step-track">
       <div class="step-slide" data-step="0">
-        <h1 class="title"><span class="icon" id="icMoonStay2" style="font-size:20px; margin-right:6px;"></span><span data-editable-key="stay2Title">1박 2일 바라지 · 19일(목)–20일(금)</span></h1>
+        <h1 class="title"><span class="icon" id="icMoonStay2" style="font-size:20px; margin-right:6px;"></span><span data-editable-key="stay2Title">1박 2일 바라지</span></h1>
         <h2 class="subtitle" style="margin-top:6px;"><span class="icon" id="icHandStay2"></span><span data-editable-key="hdgHandStay2">이 봉사에서 우리가 하는 일</span></h2>
         <div class="card" id="stay2ActivityBox"></div>
       </div>
@@ -532,7 +532,7 @@ h2.subtitle .icon { color: var(--sage); opacity: .85; }
   <div class="page" id="page-stay3">
     <div class="step-track">
       <div class="step-slide" data-step="0">
-        <h1 class="title"><span class="icon" id="icTentStay3" style="font-size:20px; margin-right:6px;"></span><span data-editable-key="stay3Title">2박 3일 바라지 · 18일(수)–20일(금)</span></h1>
+        <h1 class="title"><span class="icon" id="icTentStay3" style="font-size:20px; margin-right:6px;"></span><span data-editable-key="stay3Title">2박 3일 바라지</span></h1>
         <h2 class="subtitle" style="margin-top:6px;"><span class="icon" id="icHandStay3"></span><span data-editable-key="hdgHandStay3">이 봉사에서 우리가 하는 일</span></h2>
         <div class="card" id="stay3ActivityBox"></div>
       </div>
@@ -711,10 +711,10 @@ function showToast(msg, isError){
 }
 
 const PROGRAM_INFO = {
-  title: "2026년 11월 군청년 행복학교 바라지",
+  title: "군청년 행복학교 바라지",
   intro: [
-    "11월 군청년 프로그램은 2박 3일 · <b>행복학교</b> 프로그램으로 진행됩니다.",
-    "해병대원들이 정토사회문화회관에 머물며 \"행복도 배울 수 있다\"는 것을 체험하게 됩니다.",
+    "이번 군청년 프로그램은 2박 3일 · <b>행복학교</b> 프로그램으로 진행됩니다.",
+    "군청년들이 정토사회문화회관에 머물며 \"행복도 배울 수 있다\"는 것을 체험하게 됩니다.",
     "장병들이 편안히 머물고, 잘 먹고, 잘 쉴 수 있도록 많은 청년봉사자들과 공양바라지분들, 행복학교 진행자분들, 법사님들이 함께 하게 됩니다.",
     "나의 손길 하나가 다른 손길과 어우러져 큰 그림이 됩니다. 우리는 이 봉사를 통해 작은 일들이 모여서 큰 일이 된다는 것을 몸으로 배웁니다.",
     "<b>\"우리는 모자이크 붓다입니다\" - </b><b>\"내가 세상의 희망입니다\"</b>"
@@ -730,32 +730,13 @@ const KITCHEN_GUIDE = {
 
 // 서울여행(1박2일) / 행복학교(2박3일)는 신청 옵션 목록 자체가 서로 다르므로
 // 프로그램별로 완전히 분리해서 저장합니다. changeProgram()이 이 중 하나를 OPTIONS로 스위칭합니다.
-let OPTIONS_BY = {
-  seohaeng: [],
-  happy: [
-    { group: "점심공양지원 · 파트봉사", items: [
-        { id:"lunch-19", label:"19일(목) 09:00–14:00", route:"page-lunch" },
-        { id:"lunch-20", label:"20일(금) 09:00–14:00", route:"page-lunch" }
-    ]},
-    { group: "저녁공양지원 · 파트봉사", items: [
-        { id:"dinner-18", label:"18일(수) 13:30–19:30", route:"page-dinner", mealKey:"dinner1" },
-        { id:"dinner-19", label:"19일(목) 13:30–19:30", route:"page-dinner", mealKey:"dinner2" }
-    ]},
-    { group: "1박 2일 바라지 신청", items: [
-        { id:"stay-1819", label:"18일(수)–19일(목) · 1박 2일", route:"page-stay1" },
-        { id:"stay-1920", label:"19일(목)–20일(금) · 1박 2일", route:"page-stay2" }
-    ]},
-    { group: "2박 3일 바라지 신청", items: [
-        { id:"stay-1820", label:"18일(수)–20일(금) · 2박 3일", route:"page-stay3" }
-    ]}
-  ]
-};
-const HAPPY_FALLBACK_OPTIONS = JSON.parse(JSON.stringify(OPTIONS_BY.happy));
+let OPTIONS_BY = { seohaeng:[], happy:[] };
+// 공개 일정은 신청앱의 검증된 원본만 사용한다. 과거 월 fallback은 표시하지 않는다.
 // 지금 화면에 실제로 그려지는 옵션 목록. changeProgram() / 초기화 시 OPTIONS_BY[PROGRAM_ID]를 바라보게 함.
 let OPTIONS = OPTIONS_BY['happy'];
 
 // 실제 달력 날짜와 요일. 매달 여기만 바꾸면 전체 화면(1일차→날짜)에 자동 반영됩니다.
-const CALENDAR_DAYS = ["18일(수) - 1일차", "19일(목) - 2일차", "20일(금) - 3일차"];
+const CALENDAR_DAYS = ["1일차", "2일차", "3일차"];
 // 행사를 바꿀 때 날짜 라벨을 되돌리기 위한 기본값 (고쳐둔 값이 없으면 이걸로 돌아간다)
 const DEFAULT_CALENDAR_DAYS = CALENDAR_DAYS.slice();
 // 이 파일은 행복학교 전용이라 프로그램 종류가 바뀌지 않습니다.
@@ -781,7 +762,7 @@ function curNextEvents(){ if(!NEXT_BY[PROGRAM_ID]) NEXT_BY[PROGRAM_ID]=[]; retur
 // 절대 덮어써지지 않고, 각자 마지막으로 저장한 내용이 그대로 남아있습니다.
 let TIMETABLES = {
   "stay-1921": {
-    label: '행복학교 · 2박 3일 (18일–20일)',
+    label: '행복학교 · 2박 3일',
     days: [
       { day:'1일차', rows:[
         {time:'13:30~14:30', dur:'60', content:'여는 모임', place:'지하1층 공양간', note:''},
@@ -1216,7 +1197,7 @@ let isAdmin = false;
 /* =========================================================
    3. 로컬 저장 / 시트 동기화
    ========================================================= */
-const BUILD_TAG = '2026-11-14-happy-1820-syncfix'; // 이 파일의 버전 — 화면 맨 아래에서 확인할 수 있습니다
+const BUILD_TAG = '2026-12-22-happy-year-sync'; // 이 파일의 버전 — 화면 맨 아래에서 확인할 수 있습니다
 const DATA_VERSION = 3; // 기본 데이터를 크게 바꿀 때마다 올려주세요. 오래된 기기 캐시를 자동으로 무시하게 됩니다.
 function loadLocalShared(){
   try{
@@ -1295,21 +1276,34 @@ function exportSubappEdits(){
 // 기존 수동 OPTIONS_BY는 fallback으로 그대로 보존하며, 자동 일정 자체는 서브앱 저장 대상이 아닙니다.
 let GUIDE_APPLY_SCHEDULES = [];
 let GUIDE_OPTIONS_FROM_APPLY = false;
+let GUIDE_SCHEDULE_STATE = "loading";
 let GUIDE_EVENT_ANCHOR = null;
 let selectedApplySchedule = null;
 
+async function guideFetchJson_(url){
+  const controller = new AbortController();
+  const timer = setTimeout(()=>controller.abort(),18000);
+  try {
+    const res = await fetch(url,{cache:'no-store',signal:controller.signal});
+    if(!res.ok) throw new Error('HTTP '+res.status);
+    return await res.json();
+  } finally { clearTimeout(timer); }
+}
 async function fetchSharedApplySchedules(){
   if(!APPSSCRIPTURL || APPSSCRIPTURL.indexOf('http')!==0) return null;
-  try{
-    const sep = APPSSCRIPTURL.includes('?') ? '&' : '?';
-    const res = await fetch(APPSSCRIPTURL + sep + 't=' + Date.now(), {cache:'no-store'});
-    const json = await res.json();
-    const list = json && json.ok && json.data && json.data.apply_schedules;
-    return Array.isArray(list) ? list : null;
-  }catch(e){
-    console.warn('신청앱 일정 불러오기 실패 — 기존 선택지를 사용합니다.', e);
-    return null;
+  for(let attempt=0;attempt<2;attempt++){
+    try{
+      // 신청앱과 동일한 공용 데이터 URL/스키마 사용
+      const json = await guideFetchJson_(APPSSCRIPTURL);
+      if(!json || !json.ok || !json.data) throw new Error('일정 응답 오류');
+      const d=json.data, list = Array.isArray(d.apply_schedules)&&d.apply_schedules.length
+        ? d.apply_schedules : (Array.isArray(d.schedules)?d.schedules.filter(x=>x&&x.type):[]);
+      return list;
+    }catch(e){
+      console.warn('신청앱 일정 연결 실패',e);
+    }
   }
+  return null;
 }
 
 function _guideProgramMatchesName(name, programId){
@@ -1318,52 +1312,58 @@ function _guideProgramMatchesName(name, programId){
     ? s.includes('행복학교')
     : (s.includes('서울여행') || s.includes('서행'));
 }
-function _guideWeekday(month, day){
-  const WD = ['일','월','화','수','목','금','토'];
-  // 현재 신청 데이터에는 year가 없으므로 현재 연도를 기본으로 쓴다.
-  return WD[new Date(new Date().getFullYear(), Number(month)-1, Number(day)).getDay()];
+const GUIDE_LEGACY_YEAR = 2026;
+function _guideValidYear(v){
+  const y=Number(v); return Number.isInteger(y)&&y>=2000&&y<=2100?y:null;
 }
-function _guideInEventRange(s, ev){
-  if(!s || !ev || Number(s.month)!==Number(ev.month)) return false;
-  const st = Number(ev.startDay), en = Number(ev.endDay || ev.startDay);
-  if(s.type === 'part'){
-    const d = Number(s.day);
-    return d >= st && d <= en;
+function _guideScheduleYear(s){
+  const y=_guideValidYear(s&&s.year);
+  if(y) return y;
+  const m=String(s&&s.id||'').match(/^[mp]-(\d{13})$/);
+  if(m){
+    const created=new Date(Number(m[1]));
+    if(!isNaN(created.getTime())&&_guideValidYear(created.getFullYear()))
+      return created.getFullYear()+(Number(s.month)<created.getMonth()+1?1:0);
   }
-  const a = Number(s.startDay), b = Number(s.endDay || s.startDay);
-  return a >= st && b <= en;
+  return GUIDE_LEGACY_YEAR;
+}
+function _guideDateTime(s,day){
+  if(!s) return NaN;
+  const y=_guideScheduleYear(s),m=Number(s.month),d=Number(day);
+  if(!Number.isInteger(m)||m<1||m>12||!Number.isInteger(d)||d<1||d>31) return NaN;
+  const dt=new Date(y,m-1,d);
+  return dt.getFullYear()===y&&dt.getMonth()===m-1&&dt.getDate()===d?dt.getTime():NaN;
+}
+function _guideWeekday(month,day,year){
+  const WD=['일','월','화','수','목','금','토'];
+  return WD[new Date(year,Number(month)-1,Number(day)).getDay()]||'';
+}
+function _guideInEventRange(s,ev){
+  if(!s||!ev||_guideScheduleYear(s)!==_guideScheduleYear(ev)||Number(s.month)!==Number(ev.month))return false;
+  const start=_guideDateTime(ev,ev.startDay),end=_guideDateTime(ev,ev.endDay||ev.startDay);
+  const a=_guideDateTime(s,s.type==='part'?s.day:s.startDay);
+  const b=_guideDateTime(s,s.type==='part'?s.day:s.endDay||s.startDay);
+  return [start,end,a,b].every(Number.isFinite)&&a>=start&&b<=end&&a<=b;
 }
 function _guidePartLabel(s){
-  const d = Number(s.day);
-  const time = (s.startTime || s.endTime)
-    ? ` ${(s.startTime||'').trim()}–${(s.endTime||'').trim()}`
-    : '';
-  return `${d}일(${_guideWeekday(s.month,d)})${time}`;
+  const d=Number(s.day);
+  const time=(s.startTime||s.endTime)?' '+_guideTimeRange(s):'';
+  return d+'일('+_guideWeekday(s.month,d,_guideScheduleYear(s))+')'+time;
 }
 function _guideStayLabel(s){
-  const a = Number(s.startDay), b = Number(s.endDay || s.startDay);
-  const left = `${a}일(${_guideWeekday(s.month,a)})`;
-  const right = b && b!==a ? `–${b}일(${_guideWeekday(s.month,b)})` : '';
-  return `${left}${right}${s.nights ? ` · ${s.nights}` : ''}`;
+  const a=Number(s.startDay),b=Number(s.endDay||s.startDay),y=_guideScheduleYear(s);
+  return a+'일('+_guideWeekday(s.month,a,y)+')'+(b!==a?'–'+b+'일('+_guideWeekday(s.month,b,y)+')':'')+(s.nights?' · '+s.nights:'');
 }
-function _guideEventAnchorForProgram(allSchedules, programId){
-  if(!Array.isArray(allSchedules)) return null;
-  const events = allSchedules.filter(s => s && s.status !== 'cancelled' && s.type === 'main' && _guideProgramMatchesName(s.name, programId));
-  if(!events.length) return null;
-  // 신청을 실제로 받고 있는 행사를 가장 우선한다. 미래의 '예정(planned)' 행사가 미리 등록되어 있어도
-  // 현재 모집중인 달을 건너뛰지 않도록 한다. 같은 상태가 여러 개면 오늘 이후 가장 가까운 행사를 고른다.
-  const statusRank = s => s.status === 'recruiting' ? 0 : (s.status === 'planned' ? 1 : 2);
-  const now = new Date();
-  const todayKey = (now.getMonth()+1)*100 + now.getDate();
-  return events.slice().sort((a,b)=>{
-    const sr = statusRank(a) - statusRank(b);
-    if(sr) return sr;
-    const ak = Number(a.month)*100 + Number(a.startDay||1);
-    const bk = Number(b.month)*100 + Number(b.startDay||1);
-    const af = ak >= todayKey, bf = bk >= todayKey;
-    if(af !== bf) return af ? -1 : 1;
-    return af ? (ak-bk) : (bk-ak);
-  })[0];
+function _guideEventAnchorForProgram(allSchedules,programId){
+  if(!Array.isArray(allSchedules))return null;
+  const now=new Date(); now.setHours(0,0,0,0);
+  const events=allSchedules.filter(s=>s&&s.type==='main'&&s.status!=='cancelled'&&
+    _guideProgramMatchesName(s.name,programId)&&
+    Number.isFinite(_guideDateTime(s,s.startDay))&&
+    _guideDateTime(s,s.endDay||s.startDay)>=now.getTime()&&
+    _guideDateTime(s,s.startDay)<=_guideDateTime(s,s.endDay||s.startDay));
+  const rank=s=>(!s.status||s.status==='recruiting')?0:s.status==='planned'?1:2;
+  return events.slice().sort((a,b)=>rank(a)-rank(b)||_guideDateTime(a,a.startDay)-_guideDateTime(b,b.startDay))[0]||null;
 }
 function _guideFindApplySchedule(id){
   return GUIDE_APPLY_SCHEDULES.find(s => String(s && s.id) === String(id)) || null;
@@ -1371,8 +1371,8 @@ function _guideFindApplySchedule(id){
 function _guidePrettyNights(v){
   return String(v || '').replace(/(\d+)박(\d+)일/, '$1박 $2일');
 }
-function _guideDatePoint(month, day){
-  return `${Number(month)}월 ${Number(day)}일(${_guideWeekday(month, day)})`;
+function _guideDatePoint(month, day, year){
+  return `${Number(month)}월 ${Number(day)}일(${_guideWeekday(month, day, year)})`;
 }
 function _guideTimeRange(s){
   if(!s) return '';
@@ -1383,11 +1383,11 @@ function _guideStayDateRange(s){
   if(!s) return '';
   const a = Number(s.startDay), b = Number(s.endDay || s.startDay);
   return b && b !== a
-    ? `${_guideDatePoint(s.month,a)}–${_guideDatePoint(s.month,b)}`
-    : _guideDatePoint(s.month,a);
+    ? `${_guideDatePoint(s.month,a,_guideScheduleYear(s))}–${_guideDatePoint(s.month,b,_guideScheduleYear(s))}`
+    : _guideDatePoint(s.month,a,_guideScheduleYear(s));
 }
 function _guidePartDate(s){
-  return s ? _guideDatePoint(s.month, Number(s.day)) : '';
+  return s ? _guideDatePoint(s.month, Number(s.day), _guideScheduleYear(s)) : '';
 }
 
 function buildGuideOptionsFromApplySchedules(allSchedules, programId){
@@ -1398,9 +1398,8 @@ function buildGuideOptionsFromApplySchedules(allSchedules, programId){
   if(!ev) return null;
 
   const parts = usable.filter(s => s.type === 'part' && _guideInEventRange(s, ev));
-  let stays = usable.filter(s => s.type === 'applymain' && _guideInEventRange(s, ev));
-  // 신청용 applymain이 아직 없으면 행사 main 자체를 전체 바라지 선택지로 임시 사용한다.
-  if(!stays.length && ev.nights) stays = [ev];
+  const stays = usable.filter(s => s.type === 'applymain' && _guideInEventRange(s, ev));
+  // 행사 안내 카드만으로 실제 신청 선택지를 만들어 내지 않는다.
 
   const groups = [];
   const lunches = parts.filter(s => String(s.activity||'').includes('점심')).sort((a,b)=>Number(a.day)-Number(b.day));
@@ -1436,33 +1435,20 @@ function buildGuideOptionsFromApplySchedules(allSchedules, programId){
   return groups.length ? groups : null;
 }
 function applyGuideOptionsFromApplySchedules(allSchedules){
-  const generated = buildGuideOptionsFromApplySchedules(allSchedules, PROGRAM_ID);
-  if(!generated || !generated.length){
-    GUIDE_OPTIONS_FROM_APPLY = false;
-    GUIDE_APPLY_SCHEDULES = [];
-    GUIDE_EVENT_ANCHOR = null;
-    selectedApplySchedule = null;
-    OPTIONS = HAPPY_FALLBACK_OPTIONS; // 서버 일정이 없을 때 11월 18–20일 기본 선택지 사용
-    return false;
+  const generated=buildGuideOptionsFromApplySchedules(allSchedules,PROGRAM_ID);
+  GUIDE_APPLY_SCHEDULES=Array.isArray(allSchedules)?allSchedules.filter(Boolean):[];
+  GUIDE_EVENT_ANCHOR=_guideEventAnchorForProgram(GUIDE_APPLY_SCHEDULES,PROGRAM_ID);
+  GUIDE_OPTIONS_FROM_APPLY=Boolean(generated&&generated.length);
+  GUIDE_SCHEDULE_STATE=GUIDE_OPTIONS_FROM_APPLY?'linked':Array.isArray(allSchedules)?'empty':'error';
+  OPTIONS=GUIDE_OPTIONS_FROM_APPLY?generated:[];
+  const selected=OPTIONS.flatMap(g=>g.items).find(o=>o.id===selectedOptionId);
+  if(!selected){
+    selectedOptionId=null;selectedRoute=null;selectedApplySchedule=null;
+    const btn=document.getElementById('btnToIntro');if(btn)btn.disabled=true;
+  }else{
+    selectedRoute=selected.route;selectedApplySchedule=_guideFindApplySchedule(selectedOptionId);
   }
-  // 서버/로컬에 저장된 기존 OPTIONS_BY는 건드리지 않는다. 현재 화면에서만 신청앱 원본을 우선 사용한다.
-  // 이 목록은 읽기 전용이며, 수정/저장은 신청앱에서만 한다.
-  GUIDE_APPLY_SCHEDULES = allSchedules.filter(Boolean);
-  GUIDE_EVENT_ANCHOR = _guideEventAnchorForProgram(GUIDE_APPLY_SCHEDULES, PROGRAM_ID);
-  GUIDE_OPTIONS_FROM_APPLY = true;
-  OPTIONS = generated;
-
-  // 월이 바뀌어 선택지가 교체된 경우, 예전 선택 상태가 남지 않게 한다.
-  if(selectedOptionId && !_guideFindApplySchedule(selectedOptionId)){
-    selectedOptionId = null;
-    selectedRoute = null;
-    selectedApplySchedule = null;
-    const btn = document.getElementById('btnToIntro');
-    if(btn) btn.disabled = true;
-  }else if(selectedOptionId){
-    selectedApplySchedule = _guideFindApplySchedule(selectedOptionId);
-  }
-  return true;
+  return GUIDE_OPTIONS_FROM_APPLY;
 }
 
 // 서버에서 최신 내용을 받아오기만 한다(화면에 적용하지는 않음).
@@ -1470,8 +1456,7 @@ function applyGuideOptionsFromApplySchedules(allSchedules){
 async function fetchLatestData(){
   if(!APPSSCRIPTURL || APPSSCRIPTURL.indexOf('http')!==0) return null;
   try{
-    const res = await fetch(APPSSCRIPTURL+'?t='+Date.now()+'&program='+encodeURIComponent(PROGRAM_ID), {cache:'no-store'}); // t= : 캐시된 옛 응답이 오지 않도록 · program= : 이 프로그램 전용 데이터도 함께 받아오기
-    const json = await res.json();
+    const json = await guideFetchJson_(APPSSCRIPTURL+'?t='+Date.now()+'&program='+encodeURIComponent(PROGRAM_ID));
     return json.ok ? json.data : null;
   }catch(e){ console.warn('sync failed', e); return null; }
 }
@@ -1527,7 +1512,8 @@ async function applyLatestData(d){
       localStorage.setItem('subappOptionsBy', JSON.stringify(OPTIONS_BY));
     }
     if(!OPTIONS_BY[PROGRAM_ID]) OPTIONS_BY[PROGRAM_ID] = [];
-    OPTIONS = OPTIONS_BY[PROGRAM_ID];
+    // 공용 신청 일정이 이미 연결되어 있으면 저장된 과거 선택지로 잠깐 덮지 않는다.
+    // OPTIONS는 applyGuideOptionsFromApplySchedules에서만 공개 화면용으로 결정한다.
     // 예전엔 행사 구분 없이 배열 하나로 저장했으므로, 그런 형식이면 지금 행사 것으로 옮겨 받는다
     if(d.subapp_next_events){
       NEXT_BY = Array.isArray(d.subapp_next_events)
@@ -1567,7 +1553,7 @@ async function syncFromSheetShared(){
   let applied = false;
   if(d) applied = await applyLatestData(d);
   const optionsLinked = applyGuideOptionsFromApplySchedules(sharedApplySchedules);
-  if(optionsLinked) renderAllContent();
+  renderAllContent();
   return applied || optionsLinked;
 }
 // 서버에서 최신 내용을 받아왔는지 화면 위에 잠깐 보여준다.
@@ -2066,7 +2052,7 @@ function selectQuickTab(i){
     const stayKey = defaultStayKeyForProgram(PROGRAM_ID); // 전체 활동은 항상 "전체 코스" 기준
     const t = resolveTimetable(stayKey);
     sch.innerHTML = (t && t.days)
-      ? t.days.map((day,di)=>`<div class="tt-card"><div class="day-label" data-editable-key="calDay_${stayKey}_${di}">${dayLabel(stayKey, di)}</div>${day.rows.map((r,ri)=>formatRow(r, {stayKey, dayIdx:di, rowIdx:ri})).join('')}${isAdmin?`<div class="admin-add-btn tt-add-btn" onclick="addScheduleRow('${stayKey}', ${di})">+ 일정 추가</div>`:''}</div>`).join('')
+      ? guideJanuaryReferenceNote_('schedule') + t.days.map((day,di)=>`<div class="tt-card"><div class="day-label" data-editable-key="calDay_${stayKey}_${di}">${dayLabel(stayKey, di)}</div>${day.rows.map((r,ri)=>formatRow(r, {stayKey, dayIdx:di, rowIdx:ri})).join('')}${isAdmin?`<div class="admin-add-btn tt-add-btn" onclick="addScheduleRow('${stayKey}', ${di})">+ 일정 추가</div>`:''}</div>`).join('')
       : '<p class="empty-note">일정 정보가 아직 등록되지 않았습니다.</p>';
     // 상세일정표와 똑같이 장소를 다음 줄로 내려준다 (안 하면 내용과 장소가 붙어 보인다)
     adjustPlaceWrap(sch);
@@ -2322,20 +2308,28 @@ const ROUTE_LABELS = {
 };
 function renderOptions(){
   const box = document.getElementById('optGroups');
+  if(!box) return;
+  if(!GUIDE_OPTIONS_FROM_APPLY){
+    const msg=GUIDE_SCHEDULE_STATE==='loading'?'최신 일정을 불러오는 중입니다…':GUIDE_SCHEDULE_STATE==='error'?'신청앱 일정을 불러오지 못했습니다. 이전 행사 일정은 표시하지 않습니다.':'현재 행복학교의 신청 일정이 확인되지 않습니다.';
+    box.innerHTML='<p class="empty-note">'+msg+'</p>'+(GUIDE_SCHEDULE_STATE==='loading'?'':'<p class="empty-note"><button type="button" class="admin-add-btn" onclick="location.reload()">일정 다시 불러오기</button><br><a href="https://ryusisung-antenna.github.io/baraji/baraji-apply.html#landing" target="_blank" rel="noopener">공식 신청앱 확인</a></p>');
+    const btn=document.getElementById('btnToIntro');if(btn)btn.disabled=true;
+    return;
+  }
+  const editableOptions=false; // 자동연동 선택지는 신청앱에서만 수정
   box.innerHTML = OPTIONS.map((g,gi)=>`
     <div class="opt-group">
       <div class="opt-group-head">
-        <div class="opt-group-label"${textEditMode?` contenteditable="true" onclick="event.stopPropagation()" onfocus="isEditingNow=true" onblur="saveGroupLabel(${gi},this)"`:''}>${g.group}</div>
-        ${textEditMode?`<button class="opt-group-del" onclick="deleteGroup(${gi})">카테고리 삭제</button>`:''}
+        <div class="opt-group-label"${editableOptions?` contenteditable="true" onclick="event.stopPropagation()" onfocus="isEditingNow=true" onblur="saveGroupLabel(${gi},this)"`:''}>${g.group}</div>
+        ${editableOptions?`<button class="opt-group-del" onclick="deleteGroup(${gi})">카테고리 삭제</button>`:''}
       </div>
       ${g.items.map((it,ii)=>`
         <div class="opt-item${it.id===selectedOptionId?' sel':''}" data-id="${it.id}" onclick="selectOption('${it.id}','${it.route}')">
           <div class="opt-radio"></div>
-          <div class="opt-text"${textEditMode?` contenteditable="true" onfocus="isEditingNow=true" onblur="saveOptionLabel(${gi},${ii},this)"`:''}>${it.label}</div>
-          ${textEditMode?`<button class="opt-del" onclick="event.stopPropagation(); deleteOption(${gi},${ii})">삭제</button>`:''}
+          <div class="opt-text"${editableOptions?` contenteditable="true" onfocus="isEditingNow=true" onblur="saveOptionLabel(${gi},${ii},this)"`:''}>${it.label}</div>
+          ${editableOptions?`<button class="opt-del" onclick="event.stopPropagation(); deleteOption(${gi},${ii})">삭제</button>`:''}
         </div>
       `).join('')}
-      ${textEditMode?`
+      ${editableOptions?`
         <div class="opt-add-row">
           <input type="text" id="optAddLabel-${gi}" placeholder="새 일정 이름 (예: 18일(토) 09시–14시)" onfocus="isEditingNow=true" onblur="isEditingNow=false">
           <select id="optAddRoute-${gi}">
@@ -2349,7 +2343,7 @@ function renderOptions(){
         </div>
       `:''}
     </div>
-  `).join('') + (textEditMode?`
+  `).join('') + (editableOptions?`
     <div class="opt-add-group-row">
       <input type="text" id="optAddGroupLabel" placeholder="새 카테고리 이름 (예: 아침공양지원 · 파트봉사)" onfocus="isEditingNow=true" onblur="isEditingNow=false">
       <button onclick="addGroup()">+ 카테고리 추가</button>
@@ -2428,6 +2422,7 @@ function addOption(gi){
   renderOptions();
 }
 function selectOption(id, route){
+  if(!GUIDE_OPTIONS_FROM_APPLY||!findOptionById(id))return;
   selectedOptionId = id;
   selectedRoute = route;
   selectedApplySchedule = GUIDE_OPTIONS_FROM_APPLY ? _guideFindApplySchedule(id) : null;
@@ -2624,7 +2619,7 @@ function menuListHTML(mealKey){
   const printBtn = isAdmin ? `<div class="admin-add-btn" onclick="printRecipes()">🖨️ 전체 레시피 인쇄용으로 저장 (냉장고 부착용)</div>` : '';
   const meal = MEALS[mealKey];
   if(!meal || !meal.menus || !meal.menus.length) return '<p class="empty-note">메뉴 정보가 아직 등록되지 않았습니다.</p>' + ceBtn('meals','메뉴 수정하기') + printBtn;
-  return meal.menus.map(n=>menuMiniHTML(n)).join('') + ceBtn('meals','메뉴 수정하기') + printBtn;
+  return guideJanuaryReferenceNote_('menu') + meal.menus.map(n=>menuMiniHTML(n)).join('') + ceBtn('meals','메뉴 수정하기') + printBtn;
 }
 // '표고버섯 2kg 기준' 처럼 분량 숫자만 반복하는 문구는 위의 "50인분 기준" 안내와 중복이라 표시하지 않습니다.
 // (실제 시트에 옛날 데이터가 남아있어도, 화면에는 항상 걸러져서 나갑니다)
@@ -3025,15 +3020,15 @@ function ttRowsForDay(stayKey, dayIdx){
 }
 // 날짜 라벨은 코스별로 다르므로(예: 1920코스의 1일차=19일, 2021코스의 1일차=20일)
 // 코스+일차별로 따로 저장합니다. 관리자가 안 고쳤으면 그 코스에 저장된 day.day 문구를 씁니다.
-function _guideDynamicDayLabel(stayKey, dayIdx){
-  if(!GUIDE_OPTIONS_FROM_APPLY || !selectedApplySchedule || selectedApplySchedule.type === 'part') return null;
-  const selectedStayKey = PAGE_TO_STAYKEY[selectedRoute];
-  if(!selectedStayKey || selectedStayKey !== stayKey) return null;
-  const start = Number(selectedApplySchedule.startDay);
-  const end = Number(selectedApplySchedule.endDay || start);
-  const d = start + Number(dayIdx);
-  if(!start || d > end) return null;
-  return `${dayIdx+1}일차 · ${_guideDatePoint(selectedApplySchedule.month, d)}`;
+function _guideDynamicDayLabel(stayKey,dayIdx){
+  if(!GUIDE_EVENT_ANCHOR) return null;
+  const selectedStayKey=PAGE_TO_STAYKEY[selectedRoute];
+  const selected=selectedApplySchedule&&selectedApplySchedule.type!=='part'&&selectedStayKey===stayKey?selectedApplySchedule:null;
+  const ev=selected||GUIDE_EVENT_ANCHOR;
+  const offset=!selected&&stayKey==='stay-2021'?1:0;
+  const dt=new Date(_guideScheduleYear(ev),Number(ev.month)-1,Number(ev.startDay)+offset+Number(dayIdx));
+  if(!Number.isFinite(dt.getTime())||dt.getTime()>_guideDateTime(ev,ev.endDay||ev.startDay))return null;
+  return (dayIdx+1)+'일차 · '+_guideDatePoint(dt.getMonth()+1,dt.getDate(),dt.getFullYear());
 }
 function _guideEnsureContext(pageId, text){
   const page = document.getElementById(pageId);
@@ -3052,19 +3047,23 @@ function _guideEnsureContext(pageId, text){
   el.style.display = text ? 'block' : 'none';
 }
 function applyLinkedEventHeader(){
-  const year = new Date().getFullYear();
-  const month = GUIDE_EVENT_ANCHOR ? Number(GUIDE_EVENT_ANCHOR.month) : 11;
-  const el = document.querySelector('#page-select [data-editable-key="selectKicker"]');
-  if(el && subappTextOverrides.selectKicker === undefined) el.textContent = `${year}년 ${month}월 군청년 바라지`;
-
-  const introTitleEl = document.getElementById('introTitle');
-  if(introTitleEl && subappTextOverrides.introTitle === undefined) introTitleEl.textContent = `${year}년 ${month}월 군청년 행복학교 바라지`;
-  const introBodyEl = document.getElementById('introBody');
-  if(introBodyEl && subappTextOverrides.introBody === undefined && (/서울여행|서행/.test(introBodyEl.textContent) || /^(7|8|9|10)월/.test(introBodyEl.textContent.trim()))){
-    introBodyEl.innerHTML = PROGRAM_INFO.intro.map(t=>`<p>${t}</p>`).join('');
+  const ev=GUIDE_EVENT_ANCHOR;
+  const stamp=ev?(_guideScheduleYear(ev)+'년 '+Number(ev.month)+'월 '):'';
+  const el=document.querySelector('#page-select [data-editable-key="selectKicker"]');
+  if(el){el.textContent=stamp+'군청년 바라지';el.contentEditable='false';}
+  const introTitleEl=document.getElementById('introTitle');
+  if(introTitleEl){introTitleEl.textContent=stamp+'군청년 행복학교 바라지';introTitleEl.contentEditable='false';}
+  const introBodyEl=document.getElementById('introBody');
+  if(introBodyEl){
+    // 이전 월·부대·프로그램 소개는 현재 행사에 그대로 노출하지 않되 저장 값은 유지한다.
+    const saved=String(subappTextOverrides.introBody||'');
+    if(!saved||/해병대|서울여행|서행|[0-9]{1,2}월/.test(saved)){
+      introBodyEl.innerHTML=PROGRAM_INFO.intro.map(t=>'<p>'+t+'</p>').join('');
+      if(ev) introBodyEl.querySelector('p').innerHTML=Number(ev.month)+'월 군청년 프로그램은 2박 3일 · <b>행복학교</b> 프로그램으로 진행됩니다.';
+    }
   }
-  const nextHeading = document.querySelector('[data-editable-key="hdgNextMore"]');
-  if(nextHeading && subappTextOverrides.hdgNextMore === undefined) nextHeading.textContent = '다음 바라지 봉사일정';
+  const nextHeading=document.querySelector('[data-editable-key="hdgNextMore"]');
+  if(nextHeading&&subappTextOverrides.hdgNextMore===undefined)nextHeading.textContent='다음 바라지 봉사일정';
 }
 function applySelectedScheduleContext(){
   document.querySelectorAll('.guide-linked-schedule').forEach(el=>{ el.style.display='none'; });
@@ -3078,19 +3077,20 @@ function applySelectedScheduleContext(){
     const timeKey = selectedRoute === 'page-dinner' ? 'dinnerTime' : 'lunchTime';
     const timeEl = document.querySelector(`[data-editable-key="${timeKey}"]`);
     const tr = _guideTimeRange(s);
-    if(timeEl && tr && subappTextOverrides[timeKey] === undefined) timeEl.textContent = tr;
+    if(timeEl&&tr){timeEl.textContent=tr;timeEl.contentEditable='false';}
     return;
   }
 
   const titleKey = { 'page-stay1':'stay1Title', 'page-stay2':'stay2Title', 'page-stay3':'stay3Title' }[selectedRoute];
   const titleEl = titleKey && document.querySelector(`[data-editable-key="${titleKey}"]`);
-  if(titleEl && subappTextOverrides[titleKey] === undefined){
+  if(titleEl){
+    titleEl.contentEditable='false';
     const nights = _guidePrettyNights(s.nights) || '전체';
     titleEl.textContent = `${nights} 바라지 · ${_guideStayDateRange(s)}`;
   }
   const span = _guideTimeRange(s);
   const context = span
-    ? `${_guideDatePoint(s.month, Number(s.startDay))} ${s.startTime||''} 시작 · ${_guideDatePoint(s.month, Number(s.endDay||s.startDay))} ${s.endTime||''} 종료`
+    ? `${_guideDatePoint(s.month, Number(s.startDay), _guideScheduleYear(s))} ${s.startTime||''} 시작 · ${_guideDatePoint(s.month, Number(s.endDay||s.startDay), _guideScheduleYear(s))} ${s.endTime||''} 종료`
     : _guideStayDateRange(s);
   _guideEnsureContext(selectedRoute, context);
 
@@ -3108,28 +3108,33 @@ function applySelectedScheduleContext(){
     if(page){
       const d1 = page.querySelector('[data-editable-key="dinnerLabel1"]');
       const d2 = page.querySelector('[data-editable-key="dinnerLabel2"]');
-      if(d1 && subappTextOverrides.dinnerLabel1 === undefined) d1.textContent = `1일차(${Number(s.startDay)}일) 저녁공양`;
-      if(d2 && subappTextOverrides.dinnerLabel2 === undefined && Number(s.endDay||s.startDay) > Number(s.startDay)) d2.textContent = `2일차(${Number(s.startDay)+1}일) 저녁공양`;
+      if(d1) d1.textContent = `1일차(${Number(s.startDay)}일) 저녁공양`;
+      if(d2 && Number(s.endDay||s.startDay) > Number(s.startDay)) d2.textContent = `2일차(${Number(s.startDay)+1}일) 저녁공양`;
     }
   }
 }
 
 function dayLabel(stayKey, dayIdx){
   const key = `calDay_${stayKey}_${dayIdx}`;
-  if(subappTextOverrides[key] !== undefined) return subappTextOverrides[key];
   const dynamic = _guideDynamicDayLabel(stayKey, dayIdx);
   if(dynamic) return dynamic;
+  if(subappTextOverrides[key] !== undefined) return subappTextOverrides[key];
   const t = resolveTimetable(stayKey);
   if(t && t.days && t.days[dayIdx] && t.days[dayIdx].day) return t.days[dayIdx].day;
   return `${dayIdx+1}일차`;
 }
 
+function guideJanuaryReferenceNote_(kind){
+  const ev=GUIDE_EVENT_ANCHOR;
+  if(!ev||_guideScheduleYear(ev)!==2027||Number(ev.month)!==1)return "";
+  return `<p class="empty-note" style="margin:0 0 12px;">${kind==="menu"?"기존 공양 메뉴 참고 · 1월 메뉴는 준비 중입니다.":"기존 행복학교 운영안 참고 · 1월 세부 시간표는 확정 후 안내합니다."}</p>`;
+}
 function ttRowsHTMLByStayKey(stayKey){
   if(!dataLoaded) return LOADING;
   const t = resolveTimetable(stayKey);
   if(!t || !t.days) return '<p class="empty-note">일정 정보가 아직 등록되지 않았습니다.</p>';
   const isDerived = !!DERIVED_STAY[stayKey];
-  let html = '';
+  let html = guideJanuaryReferenceNote_('schedule');
   if(isDerived && isAdmin){
     html += `<p class="empty-note" style="margin-bottom:12px;">이 일정은 2박3일 전체 일정표를 그대로 따라갑니다. 내용을 고치려면 "2박 3일 바라지 신청" 코스의 상세 일정표에서 수정해주세요.</p>`;
   }
@@ -3203,8 +3208,8 @@ function renderAllContent(){
   document.getElementById('stay3ScheduleBox').innerHTML = ttRowsHTMLByStayKey('stay-1921');
   document.getElementById('stay3KitchenBox').innerHTML = kitchenGuideHTML();
   document.getElementById('stay3DinnerBoxes').innerHTML = `
-    <div class="card"><p><b data-editable-key="dinnerLabel1">1일차(18일) 저녁공양</b></p>${menuListHTML('dinner1')}</div>
-    <div class="card"><p><b data-editable-key="dinnerLabel2">2일차(19일) 저녁공양</b></p>${menuListHTML('dinner2')}</div>
+    <div class="card"><p><b data-editable-key="dinnerLabel1">1일차 저녁공양</b></p>${menuListHTML('dinner1')}</div>
+    <div class="card"><p><b data-editable-key="dinnerLabel2">2일차 저녁공양</b></p>${menuListHTML('dinner2')}</div>
   `;
   document.getElementById('stay3PrepBox').innerHTML = prepListHTML(g=>!g.rules);
   document.getElementById('stay3RulesBox').innerHTML = rulesListHTML();
@@ -3213,8 +3218,8 @@ function renderAllContent(){
   renderMoreSchedule();
   // 서울여행(1박2일)은 저녁이 한 번뿐이므로 둘째날 저녁 메뉴는 보여주지 않는다
   document.getElementById('moreMenuBoxes').innerHTML = `
-    <div class="card"><p><b data-editable-key="dinnerLabel1">1일차(18일) 저녁공양</b></p>${menuListHTML('dinner1')}</div>
-    ${PROGRAM_ID === 'happy' ? `<div class="card"><p><b data-editable-key="dinnerLabel2">2일차(19일) 저녁공양</b></p>${menuListHTML('dinner2')}</div>` : ''}
+    <div class="card"><p><b data-editable-key="dinnerLabel1">1일차 저녁공양</b></p>${menuListHTML('dinner1')}</div>
+    ${PROGRAM_ID === 'happy' ? `<div class="card"><p><b data-editable-key="dinnerLabel2">2일차 저녁공양</b></p>${menuListHTML('dinner2')}</div>` : ''}
   `;
   renderAugustSchedule();
 
@@ -3248,7 +3253,7 @@ function renderMoreSchedule(){
   const t = resolveTimetable(stayKey);
   if(!t || !t.days){ box.innerHTML = '<p class="empty-note">일정 정보가 아직 등록되지 않았습니다.</p>'; return; }
   if(noteEl) noteEl.style.display = 'none';
-  box.innerHTML = t.days.map((day,dayIdx)=>`
+  box.innerHTML = guideJanuaryReferenceNote_('schedule') + t.days.map((day,dayIdx)=>`
     <div class="tt-card">
       <div class="day-label" data-editable-key="calDay_${stayKey}_${dayIdx}">${dayLabel(stayKey, dayIdx)}</div>
       ${day.rows.map((r,ri)=>formatRow(r, {stayKey, dayIdx, rowIdx:ri})).join('')}
@@ -3283,9 +3288,9 @@ function scheduleDayInfo(s){
     else if(nights>0) info.durLabel = `${nights}박 ${nights+1}일`;
   }
   try{
-    const w1 = WEEKDAY_KO[new Date(2026, s.month-1, startDay).getDay()];
+    const w1 = WEEKDAY_KO[new Date(_guideScheduleYear(s), s.month-1, startDay).getDay()];
     if(nums.length>1){
-      const w2 = WEEKDAY_KO[new Date(2026, s.month-1, endDay).getDay()];
+      const w2 = WEEKDAY_KO[new Date(_guideScheduleYear(s), s.month-1, endDay).getDay()];
       info.dayLabel = `${s.month}월 ${startDay}일(${w1})–${endDay}일(${w2})`;
     }else{
       info.dayLabel = `${s.month}월 ${startDay}일(${w1})`;
@@ -3645,6 +3650,7 @@ function applyTextOverrides(){
   document.querySelectorAll('[data-editable-key]').forEach(el=>{
     if(el === document.activeElement) return; // 지금 편집 중인 필드는 건드리지 않습니다
     const key = el.dataset.editableKey;
+    if(GUIDE_OPTIONS_FROM_APPLY && (/^calDay_/.test(key)||['selectKicker','introTitle','stay1Title','stay2Title','stay3Title','lunchTime','dinnerTime','dinnerLabel1','dinnerLabel2'].includes(key))){el.contentEditable='false';return;}
     if(subappTextOverrides[key] !== undefined) el.innerHTML = subappTextOverrides[key];
   });
 }
@@ -4015,11 +4021,8 @@ async function saveContentEditor(){
   const sharedApplySchedules = await applySchedulesPromise;
   await applyLatestData(latest);  // 기존 안내 데이터는 원래 방식 그대로 적용
   const optionsLinked = applyGuideOptionsFromApplySchedules(sharedApplySchedules);
-  if(optionsLinked){
-    // 신청앱의 최신 일정으로 선택지만 다시 그린다. 상세 시간표·메뉴 등 기존 데이터는 건드리지 않는다.
-    renderAllContent();
-  }
-  if(!latest && !optionsLinked) renderAllContent(); // 둘 다 못 읽었을 때만 이 기기의 옛 값으로라도 보여준다
+  // 신청앱에서 확인된 일정 또는 명시적인 오류/미등록 상태를 항상 다시 그린다.
+  renderAllContent();
   if(latest){
     _lastDataSignature = JSON.stringify([latest.subapp_text_overrides, latest.subapp_options,
       latest.subapp_timetables, latest.subapp_meals, latest.prep_groups, latest.activities, latest.menus,
@@ -4038,3 +4041,4 @@ async function saveContentEditor(){
 </script>
 </body>
 </html>
+
