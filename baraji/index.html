@@ -372,6 +372,7 @@ h2.subtitle .icon { color: var(--sage); opacity: .85; }
       <div class="kicker" data-editable-key="selectKicker">군청년 바라지</div>
       <h1 class="title" data-editable-key="selectTitle">봉사 일정을<br>선택해 주세요</h1>
       <p class="lead" data-editable-key="selectLead">신청하신 봉사 유형과 날짜를 골라주시면, 그에 맞는 상세 정보를 안내드립니다.</p>
+      <div id="janHappyCancellationNotice" role="status" style="border:1px solid #c38c70;background:#fff7ed;border-radius:12px;padding:16px;margin:12px 0"><b>1월 행복학교 취소 안내</b><p style="margin:8px 0 0;line-height:1.6">2027년 1월 13일(수)~15일(금) 예정이었던 행복학교 바라지는 취소되었습니다. 해당 일정에는 참석하지 않으셔도 됩니다. 향후 확정된 일정은 다시 안내드리겠습니다.</p></div>
       <div id="optGroups"><p class="empty-note">⏳ 최신 일정을 불러오는 중입니다…</p></div>
     </div>
     <div class="page-footer">
@@ -1327,6 +1328,13 @@ function _guideScheduleYear(s){
   }
   return GUIDE_LEGACY_YEAR;
 }
+// 2027년 1월 행복학교 취소. 공유 원본/기존 신청 내역은 유지하고 공개 안내에서 제외한다.
+function _guideJanuaryCancelled(s){
+  if(!s||_guideScheduleYear(s)!==2027||Number(s.month)!==1)return false;
+  if(s.type==='main')return _guideProgramMatchesName(s.name,'happy')&&Number(s.startDay)===13&&Number(s.endDay)===15;
+  if(s.type==='part')return Number(s.day)>=13&&Number(s.day)<=15;
+  return s.type==='applymain'&&Number(s.startDay)>=13&&Number(s.endDay)<=15&&Number(s.startDay)<=Number(s.endDay);
+}
 function _guideDateTime(s,day){
   if(!s) return NaN;
   const y=_guideScheduleYear(s),m=Number(s.month),d=Number(day);
@@ -1357,7 +1365,7 @@ function _guideStayLabel(s){
 function _guideEventAnchorForProgram(allSchedules,programId){
   if(!Array.isArray(allSchedules))return null;
   const now=new Date(); now.setHours(0,0,0,0);
-  const events=allSchedules.filter(s=>s&&s.type==='main'&&s.status!=='cancelled'&&
+  const events=allSchedules.filter(s=>s&&s.type==='main'&&s.status!=='cancelled'&&!_guideJanuaryCancelled(s)&&
     _guideProgramMatchesName(s.name,programId)&&
     Number.isFinite(_guideDateTime(s,s.startDay))&&
     _guideDateTime(s,s.endDay||s.startDay)>=now.getTime()&&
@@ -1392,7 +1400,7 @@ function _guidePartDate(s){
 
 function buildGuideOptionsFromApplySchedules(allSchedules, programId){
   if(!Array.isArray(allSchedules) || !allSchedules.length) return null;
-  const usable = allSchedules.filter(s => s && s.status !== 'cancelled');
+  const usable = allSchedules.filter(s => s && s.status !== 'cancelled' && !_guideJanuaryCancelled(s));
   // 이름이 있는 main 일정을 해당 프로그램의 행사 경계(anchor)로 사용한다.
   const ev = _guideEventAnchorForProgram(usable, programId);
   if(!ev) return null;
@@ -2290,8 +2298,9 @@ function showPage(id){
   renderPageAndStep(id, 0);
   pushNav();
 }
-function goIntro(){ showPage('page-intro'); }
+function goIntro(){ if(GUIDE_OPTIONS_FROM_APPLY&&selectedOptionId&&findOptionById(selectedOptionId))showPage('page-intro'); }
 function goDetail(){
+  if(!GUIDE_OPTIONS_FROM_APPLY||!selectedOptionId||!findOptionById(selectedOptionId))return showPage('page-select');
   if(selectedRoute === 'page-dinner') renderDinnerContent();
   showPage(selectedRoute || 'page-lunch');
 }
@@ -2309,8 +2318,10 @@ const ROUTE_LABELS = {
 function renderOptions(){
   const box = document.getElementById('optGroups');
   if(!box) return;
+  const notice=document.getElementById('janHappyCancellationNotice');
+  if(notice)notice.hidden=Date.now()>=new Date(2027,1,1).getTime();
   if(!GUIDE_OPTIONS_FROM_APPLY){
-    const msg=GUIDE_SCHEDULE_STATE==='loading'?'최신 일정을 불러오는 중입니다…':GUIDE_SCHEDULE_STATE==='error'?'신청앱 일정을 불러오지 못했습니다. 이전 행사 일정은 표시하지 않습니다.':'현재 행복학교의 신청 일정이 확인되지 않습니다.';
+    const msg=GUIDE_SCHEDULE_STATE==='loading'?'최신 일정을 불러오는 중입니다…':GUIDE_SCHEDULE_STATE==='error'?'신청앱 일정을 불러오지 못했습니다. 이전 행사 일정은 표시하지 않습니다.':'현재 안내할 행복학교 일정이 없습니다.';
     box.innerHTML='<p class="empty-note">'+msg+'</p>'+(GUIDE_SCHEDULE_STATE==='loading'?'':'<p class="empty-note"><button type="button" class="admin-add-btn" onclick="location.reload()">일정 다시 불러오기</button><br><a href="https://ryusisung-antenna.github.io/baraji/baraji-apply.html#landing" target="_blank" rel="noopener">공식 신청앱 확인</a></p>');
     const btn=document.getElementById('btnToIntro');if(btn)btn.disabled=true;
     return;
