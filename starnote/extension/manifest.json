@@ -1,0 +1,16 @@
+{
+  "manifest_version": 3,
+  "name": "StarNote 뷰어 - 드라이브 링크 바로 열기",
+  "version": "2.0",
+  "description": "구글 드라이브의 PDF와 StarNote .note 링크를 뷰어로 바로 엽니다.",
+  "minimum_chrome_version": "120",
+  "permissions": ["storage"],
+  "host_permissions": ["https://drive.google.com/*", "https://drive.usercontent.google.com/*"],
+  "action": { "default_title": "StarNote 뷰어 열기" },
+  "background": { "service_worker": "bg.js" },
+  "content_scripts": [
+    { "matches": ["https://drive.google.com/file/*"], "js": ["link.js"], "run_at": "document_start" },
+    { "matches": ["https://ryusisung-antenna.github.io/web-projects/starnote/*"], "js": ["page.js"], "run_at": "document_start" }
+  ],
+  "content_security_policy": { "extension_pages": "default-src 'none'; script-src 'self'; connect-src https://drive.google.com https://drive.usercontent.google.com" }
+}
