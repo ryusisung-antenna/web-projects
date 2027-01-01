@@ -241,6 +241,12 @@ async function parseNote(bytes) {
         for (const q of ex?.rectList || []) marks.push({ box: [q.left + ox, q.top + oy, q.right + ox, q.bottom + oy], color: rgba((ex.color || 0) >>> 0) });
         continue;
       }
+      if (type === 9) {                               // 책 글자를 골라 칠한 형광 표시
+        const a = json(o[24]), hl = JSON.parse((a?.repo || a?.a)?.KEY_ANNOTATION_INFO || "null");
+        if (!hl?.rectFList?.length) { miss("읽지 못한 형광 표시"); continue; }
+        for (const q of hl.rectFList) marks.push({ fill: true, box: [q.left + ox, q.top + oy, q.right + ox, q.bottom + oy], color: rgba(argb) });
+        continue;
+      }
       if (!PENS.has(type)) { if (type !== 23) miss(`표시하지 못하는 ${KIND_NAME[type] || "항목(종류 " + type + ")"}`); continue; }
       if (!pts) { miss(`좌표 없는 항목(종류 ${type})`); continue; }
       const n = pts.length / 3, a = new Float32Array(pts.length);
@@ -493,6 +499,7 @@ function paintInk(g, k, ox, oy, note, view) {
     world();
   }
   for (const m of note.marks || []) if (hit(m.box, view)) {
+    if (m.fill) { g.globalCompositeOperation = "multiply"; g.fillStyle = m.color; g.fillRect(m.box[0], m.box[1], m.box[2] - m.box[0], m.box[3] - m.box[1]); g.globalCompositeOperation = "source-over"; continue; }
     g.strokeStyle = m.color; g.lineWidth = 4; g.setLineDash([4, 8]); g.strokeRect(m.box[0], m.box[1], m.box[2] - m.box[0], m.box[3] - m.box[1]); g.setLineDash([]);
   }
   for (const b of note.seenBoxes) if (hit(b.box, view)) paintBox(g, b);
@@ -1054,11 +1061,20 @@ function fit(all) {
   scale = Math.max(MIN, Math.min(1.5, scale));
   camX = (x0 + x1) / 2 - innerWidth / 2 / scale; camY = y0 - top / scale; redraw();
 }
+// 구글 드라이브 백업에는 노트를 한 겹 더 싼 파일이 있음: 안쪽의 진짜 노트를 꺼냄
+async function unwrapNote(bytes) {
+  const zip = openZip(bytes), inner = zip.names.filter(n => /^[^/]+\.note$/i.test(n));
+  if (!inner.length || zip.names.some(n => /^[^/]+\/note\/pb\/note_info$/.test(n))) return { bytes, more: 0 };
+  return { bytes: await zip.read(inner[0]), more: inner.length - 1 };
+}
 async function openFile(file) {
   const id = ++loadId;
   $("open-label").textContent = "여는 중"; $("warn").hidden = true;
   try {
-    const data = new Uint8Array(await file.arrayBuffer()), n = isPdf(data) ? await parsePdf(data) : await parseNote(data);
+    const data = new Uint8Array(await file.arrayBuffer());
+    let n;
+    if (isPdf(data)) n = await parsePdf(data);
+    else { const u = await unwrapNote(data); n = await parseNote(u.bytes); if (u.more) n.warn.push(`노트가 ${u.more + 1}개 든 백업이라 첫 번째만 열었습니다`); }
     if (id !== loadId) return;
     if (!n.strokes.length && !n.images.length && !n.boxes.length && !n.sheets.some(s => s.pdf)) throw new Error("표시할 필기가 없습니다");
     if (note) { if (typing) endTyping(false); clearSel(); } undo = []; redo = []; for (const p of note?.pdfs?.values() || []) p.then(d => d.loadingTask.destroy()).catch(() => {});
