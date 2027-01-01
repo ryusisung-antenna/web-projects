@@ -16,6 +16,7 @@ if len(sys.argv) > 1:
     one = re.sub(r'<meta http-equiv="Content-Security-Policy"[^>]*>\n', "", page)
     one = re.sub(r'<script src="host.js[^>]*></script>\n?', "", one)
     one = re.sub(r' *<button id="btn-(drive|auto)".*\n', "", one)
+    one = re.sub(r'<link rel="(manifest|icon)"[^>]*>\n', "", one)
     kit = '<script type="application/octet-stream" id="pdf-kit">' + base64.b64encode(b.getvalue()).decode() + "</script>\n"
     code = (D / "app.js").read_text("utf-8")
     one = re.sub(r'<script src="app.js[^>]*></script>', lambda _: kit + "<script>\n" + code + "</script>", one)

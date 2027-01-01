@@ -45,3 +45,11 @@ if (driveId && /^[\w-]{10,}$/.test(driveId)) {
   setTimeout(() => { if (!heard) failed("크롬 확장이 설치되어 있지 않거나 꺼져 있습니다"); }, 2000);
 }
 addEventListener("hashchange", () => location.reload());
+
+// ═══ 앱으로 설치했을 때: 탐색기에서 두 번 누른 파일 열기 ═══
+window.launchQueue?.setConsumer(async p => {
+  const h = p.files?.[0];
+  if (!h) return;
+  try { const f = await h.getFile(); document.title = f.name; tryOpen(f, h); }
+  catch (e) { console.warn(e); say("파일을 읽지 못했습니다: " + e.message, false, true); }
+});

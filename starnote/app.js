@@ -581,7 +581,7 @@ async function saveAs(name, type, make) {        // 돌려주는 값: 저장한 
   const ext = name.match(/\.\w+$/)[0];
   let h = null, blank = false;
   if (window.showSaveFilePicker) try {
-    h = await showSaveFilePicker({ id: "starnote", suggestedName: name, types: [{ description: ext.slice(1).toUpperCase() + " 파일", accept: { [type]: [ext] } }] });
+    h = await showSaveFilePicker({ id: "starnote", ...(openedAt ? { startIn: openedAt } : {}), suggestedName: name, types: [{ description: ext.slice(1).toUpperCase() + " 파일", accept: { [type]: [ext] } }] });
     blank = (await h.getFile()).size === 0;
   } catch (e) { if (e.name === "AbortError") return null; console.warn(e); h = null; }
   try {
@@ -1082,7 +1082,8 @@ function showStats() {
   const c = a => a.filter(s => !s.gone).length, pics = note.images.filter(i => i.img && !i.gone).length, b = c(note.boxes);
   $("stats").textContent = note.plainPdf ? `PDF ${note.sheets.length}쪽` + (b ? ` · 메모 ${b}개` : "") : `획 ${c(note.strokes).toLocaleString()}개` + (pics ? ` · 스티커·그림 ${pics}개` : "") + (b ? ` · 표·글상자·도형 ${b}개` : "");
 }
-const tryOpen = f => { if (!undo.length || confirm("저장하지 않은 편집이 있습니다. 버리고 다른 노트를 열까요?")) openFile(f); };
+let openedAt = null;          // 탐색기에서 열었으면 그 파일의 자리: 저장 창이 같은 폴더에서 시작함
+const tryOpen = (f, at = null) => { if (!undo.length || confirm("저장하지 않은 편집이 있습니다. 버리고 다른 노트를 열까요?")) { openedAt = at; openFile(f); } };
 $("file-input").addEventListener("change", e => { const f = e.target.files[0]; e.target.value = ""; if (f) tryOpen(f); });
 $("btn-in").onclick = () => zoomAt(innerWidth / 2, innerHeight / 2, 1.25);
 $("btn-out").onclick = () => zoomAt(innerWidth / 2, innerHeight / 2, 0.8);
