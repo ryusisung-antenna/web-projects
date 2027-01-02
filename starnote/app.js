@@ -1122,7 +1122,7 @@ $("btn-png").onclick = async () => {
 function menu(open) { $("menu").hidden = !open; $("btn-more").setAttribute("aria-expanded", open); }
 $("btn-more").onclick = () => menu($("menu").hidden);
 $("menu").addEventListener("click", e => { if (e.target.tagName === "BUTTON") menu(false); });
-addEventListener("pointerdown", e => { if (!e.target.closest(".toolbar")) menu(false); });
+addEventListener("pointerdown", e => { if (!e.target.closest(".toolbar") && !(e.button && document.querySelector(".mouse").open)) menu(false); });
 addEventListener("keydown", e => { if (e.key === "Escape") menu(false); });
 // ═══ 올가미: 고르기 · 옮기기 · 지우기 ═══
 const boxOf = s => s.bounds || s.box, everything = () => [...note.strokes, ...note.images, ...note.boxes].filter(s => !s.gone);
@@ -1777,12 +1777,20 @@ function turnBy(dx) {
   if (note.sheets.length < 2) return false;
   const s = note.sheets[pageNow()], now = performance.now();
   if (s.w * scale > innerWidth + 2) return false;
-  if (now - turnLast > 250 || dx * turnSum < 0) turnSum = 0;      // 쉬었거나 방향을 바꾸면 처음부터
+  if (now - turnLast > 900 || dx * turnSum < 0) turnSum = 0;      // 쉬었거나 방향을 바꾸면 처음부터
   turnLast = now;
   if (now - turned < 220) return true;                            // 한 번에 여러 쪽이 넘어가지 않게
   turnSum += dx;
-  if (Math.abs(turnSum) >= 100) { goPage(pageNow() + Math.sign(turnSum)); turned = now; turnSum = 0; }
+  if (Math.abs(turnSum) >= 30) { goPage(pageNow() + Math.sign(turnSum)); turned = now; turnSum = 0; }
   return true;
+}
+// 마우스 시험: 더보기 → '마우스 쓰는 법'을 펼쳐 둔 동안, 뷰어에 들어온 신호를 그대로 보여 줌
+{
+  const box = $("mouse-log"), log = [];
+  const show = t => { if (!box.closest("details").open) return; log.unshift(t); log.length = Math.min(log.length, 5); box.textContent = log.join("\n"); };
+  addEventListener("wheel", e => show(`휠 좌우 ${Math.round(e.deltaX * 10) / 10} · 위아래 ${Math.round(e.deltaY * 10) / 10}${e.ctrlKey ? " · Ctrl" : ""}${e.shiftKey ? " · Shift" : ""}`), { capture: true, passive: true });
+  addEventListener("pointerdown", e => { if (e.button) show("단추 " + (["왼쪽", "휠 누르기", "오른쪽", "옆 단추 뒤로", "옆 단추 앞으로"][e.button] || e.button)); }, true);
+  addEventListener("keydown", e => show("키 " + [e.ctrlKey && "Ctrl", e.altKey && "Alt", e.shiftKey && "Shift", e.metaKey && "Win", e.key].filter(Boolean).join("+")), true);
 }
 // 휠을 누르기만 하면: 전체 보기 ↔ 가리킨 곳을 보던 크기로
 let before = null;
