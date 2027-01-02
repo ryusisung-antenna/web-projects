@@ -1483,8 +1483,8 @@ function setMode(m) {         // null | "lasso" | "text"
   clearSel();
   $("hint").textContent = lassoOn ? "왼쪽: 둘러싸기·옮기기 · 오른쪽: 화면 이동 · Delete: 지우기 · Esc: 끝내기"
     : m === "text" ? "빈 곳을 누르면 새 메모 · 쓴 메모를 누르면 고치기, 끌면 이동"
-    : note?.sheets.length ? "← →: 쪽 넘기기 · 드래그·휠: 화면 이동 · Ctrl+휠: 확대/축소 · L: 올가미 · T: 글자"
-    : "드래그: 이동 · 휠: 위아래 · Ctrl+휠: 확대/축소 · L: 올가미 · T: 글자";
+    : note?.sheets.length ? "엄지 휠 · ← →: 쪽 넘기기 · 오른쪽 누르고 휠: 확대/축소 · L: 올가미 · T: 글자"
+    : "드래그: 이동 · 오른쪽 누르고 휠: 확대/축소 · 휠 누르기: 전체 보기 · L: 올가미 · T: 글자";
 }
 const setLasso = on => setMode(on ? "lasso" : null);
 function press(box, key, v) { for (const b of $(box).querySelectorAll(`[data-${key}]`)) b.setAttribute("aria-pressed", b.dataset[key] === String(v)); }
@@ -1718,10 +1718,11 @@ async function savePdf(note) {
 setMode(null);
 
 // 드래그 이동, 두 손가락 확대
+let held = null;             // 지금 누른 오른쪽·가운데 단추
 const touch = new Map();
 stage.addEventListener("pointerdown", e => {
   if (!note) return;
-  if (e.button === 1 || e.button === 2 || (e.button === 0 && spaceOn)) { e.preventDefault(); pan = [e.clientX, e.clientY]; stage.setPointerCapture(e.pointerId); stage.classList.add('dragging'); return; }
+  if (e.button === 1 || e.button === 2 || (e.button === 0 && spaceOn)) { e.preventDefault(); pan = [e.clientX, e.clientY]; held = { button: e.button, x: e.clientX, y: e.clientY, used: !!(lasso || drag) }; stage.setPointerCapture(e.pointerId); stage.classList.add('dragging'); return; }
   if (e.button !== 0) return;
   if (typing) { endTyping(true); return; }
   if (mode === "text" && !touch.size) { const b = textAt(toWorld(e)); if (!b) { startTyping(e); return; } setSel(new Set([b])); $("selbar").hidden = true; drag = { p: toWorld(e), dx: 0, dy: 0, on: false, at: [e.clientX, e.clientY], text: true }; }
@@ -1749,7 +1750,11 @@ stage.addEventListener("pointermove", e => {
   touch.set(e.pointerId, now); redraw();
 });
 for (const t of ["pointerup", "pointercancel"]) stage.addEventListener(t, e => {
-  if (pan) { pan = null; if (!touch.size) stage.classList.remove("dragging"); return; }
+  if (pan) {
+    pan = null; if (!touch.size) stage.classList.remove("dragging");
+    if (t === "pointerup" && held?.button === 1 && !held.used && Math.hypot(e.clientX - held.x, e.clientY - held.y) < 5) overview(e.clientX, e.clientY);
+    held = null; return;
+  }
   if (lasso || drag) { if (t === "pointerup") editUp(e); else editCancel(); }
   touch.delete(e.pointerId); if (!touch.size) stage.classList.remove("dragging");
 });
@@ -1757,11 +1762,55 @@ stage.addEventListener("wheel", e => {
   if (!note) return;
   e.preventDefault();
   const u = e.deltaMode === 1 ? 32 : 1;
-  if (e.ctrlKey || e.metaKey) zoomAt(e.clientX, e.clientY, Math.exp(-Math.max(-60, Math.min(60, e.deltaY * u)) * 0.004));
+  if (held) held.used = true;
+  if (e.ctrlKey || e.metaKey || ((e.buttons & 2 || (pan && held?.button === 2)) && e.deltaY)) zoomAt(e.clientX, e.clientY, Math.exp(-Math.max(-60, Math.min(60, e.deltaY * u)) * 0.004));
+  else if (!e.shiftKey && Math.abs(e.deltaX) > Math.abs(e.deltaY) * 2 && turnBy(e.deltaX * u)) { /* 엄지 휠로 쪽을 넘김 */ }
   else { camX += (e.shiftKey && !e.deltaX ? e.deltaY : e.deltaX) * u / scale; if (!e.shiftKey) camY += e.deltaY * u / scale; redraw(); }
   if (lasso || drag) editMove(e);
 }, { passive: false });
 stage.addEventListener("contextmenu", e => e.preventDefault());
+
+// ═══ 단추 많은 마우스: 엄지 휠 · 휠 누르기 · 옆 단추 ═══
+// 책이 화면 너비 안에 다 보이면 엄지 휠은 쪽 넘기기, 확대해서 넘치면 좌우 이동
+let turned = 0, turnSum = 0, turnLast = 0;
+function turnBy(dx) {
+  if (note.sheets.length < 2) return false;
+  const s = note.sheets[pageNow()], now = performance.now();
+  if (s.w * scale > innerWidth + 2) return false;
+  if (now - turnLast > 250 || dx * turnSum < 0) turnSum = 0;      // 쉬었거나 방향을 바꾸면 처음부터
+  turnLast = now;
+  if (now - turned < 220) return true;                            // 한 번에 여러 쪽이 넘어가지 않게
+  turnSum += dx;
+  if (Math.abs(turnSum) >= 100) { goPage(pageNow() + Math.sign(turnSum)); turned = now; turnSum = 0; }
+  return true;
+}
+// 휠을 누르기만 하면: 전체 보기 ↔ 가리킨 곳을 보던 크기로
+let before = null;
+function overview(x, y) {
+  if (before && Math.abs(scale - before.all) < 1e-6) { zoomAt(x, y, (before.scale > scale * 1.05 ? before.scale : Math.min(1, scale * 3)) / scale); before = null; return; }
+  const was = scale;
+  if (note.sheets.length) {
+    const i = pageNow(), s = note.sheets[i];
+    scale = Math.max(MIN, Math.min(MAX, (innerWidth - 24) / s.w, (innerHeight - 24) / s.h));
+    camX = s.x + s.w / 2 - innerWidth / 2 / scale; goPage(i);
+  } else fit(true);
+  before = { scale: was, all: scale };
+}
+// 옆 단추: 되돌리기 · 다시 하기. 브라우저의 '뒤로'로 뷰어를 벗어나는 일도 막음
+function sideButton(back) {
+  if (!note || typing || lasso || drag) return;
+  if (!(back ? undo : redo).length) { say(back ? "되돌릴 것이 없습니다" : "다시 할 것이 없습니다", true); return; }
+  back ? step(undo, redo, true) : step(redo, undo, false);
+}
+for (const t of ["mousedown", "mouseup", "auxclick"]) addEventListener(t, e => {
+  if (e.button !== 3 && e.button !== 4) return;
+  e.preventDefault(); if (t === "mousedown") sideButton(e.button === 3);
+}, true);
+addEventListener("keydown", e => {             // 마우스 프로그램이 단추를 키로 바꿔 보낼 때
+  const back = e.key === "BrowserBack" || (e.altKey && e.key === "ArrowLeft"), next = e.key === "BrowserForward" || (e.altKey && e.key === "ArrowRight");
+  if (!back && !next) return;
+  e.preventDefault(); e.stopPropagation(); if (!e.repeat) sideButton(back);
+}, true);
 addEventListener("dragover", e => { e.preventDefault(); document.body.classList.add("drop-active"); });
 addEventListener("dragleave", e => { if (!e.relatedTarget) document.body.classList.remove("drop-active"); });
 addEventListener("drop", e => {

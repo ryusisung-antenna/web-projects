@@ -20,6 +20,6 @@ if len(sys.argv) > 1:
     kit = '<script type="application/octet-stream" id="pdf-kit">' + base64.b64encode(b.getvalue()).decode() + "</script>\n"
     code = (D / "app.js").read_text("utf-8")
     one = re.sub(r'<script src="app.js[^>]*></script>', lambda _: kit + "<script>\n" + code + "</script>", one)
-    one = one.replace('id="version"></', f'id="version">판 {now} (한 파일)</')
+    one = re.sub(r'(id="version"[^>]*>)<', lambda m: f"{m[1]}판 {now} (한 파일)<", one)
     pathlib.Path(sys.argv[1]).write_text(one, "utf-8")
 print(now)

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" data-version="2027-01-01 13:53">
+<html lang="ko" data-version="2027-01-02 17:38">
 <head>
 <!-- 파일 형식 해석과 화살표 비율 일부는 SN Studio(pseudofractal, MIT License)를 참고했습니다. PDF 그리기는 pdf.js(Mozilla, Apache License 2.0)를 씁니다. StarNote 공식 프로그램이 아닙니다. -->
 <meta charset="UTF-8">
@@ -261,6 +261,8 @@
     text-align: center;
   }
   .hint[hidden] { display: none; }
+  .mouse { padding: 8px 12px; font-size: 13px; line-height: 1.75; max-width: 300px; }
+  .mouse summary { cursor: pointer; font-weight: 600; }
   input[type="file"] { display: none; }
 </style>
 </head>
@@ -290,6 +292,8 @@
     <button id="btn-lines" disabled>줄 끄기</button>
     <button id="btn-pdf" disabled>한 장 PDF 저장</button>
     <button id="btn-png" disabled>PNG 저장</button>
+    <details class="mouse"><summary>마우스 쓰는 법</summary>
+      <b>휠</b> 위아래 이동<br><b>엄지 휠</b> 책은 쪽 넘기기, 확대했거나 무한노트면 좌우 이동<br><b>휠 누르기</b> 전체 보기 ↔ 가리킨 곳 크게<br><b>오른쪽 누르고 끌기</b> 화면 이동<br><b>오른쪽 누르고 휠</b> 확대·축소<br><b>옆 단추</b> 되돌리기 · 다시 하기</details>
     <span class="stats" id="version" style="padding-top:0"></span>
   </div>
 </div>
@@ -331,7 +335,7 @@
 <div class="warn" id="warn" hidden></div>
 <div class="hint" id="hint" hidden>드래그: 이동 · 마우스 휠: 위아래 스크롤 · Ctrl+휠: 확대/축소 · 다른 파일을 끌어다 놓아 바로 전환</div>
 
-<script src="app.js?v=db16df4b6f"></script>
+<script src="app.js?v=ae7915a94f"></script>
 <script src="host.js?v=9aa2cb82ee"></script>
 </body>
 </html>
