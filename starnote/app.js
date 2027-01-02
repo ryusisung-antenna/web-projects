@@ -1784,13 +1784,24 @@ function turnBy(dx) {
   if (Math.abs(turnSum) >= 30) { goPage(pageNow() + Math.sign(turnSum)); turned = now; turnSum = 0; }
   return true;
 }
+// 로지텍 마우스의 크롬용 설정은 엄지 휠을 '탭 바꾸기'(Ctrl+Tab)로 보냄. 앱 창에는 탭이 없으므로 엄지 휠로 받아들임
+let tabbed = 0;
+addEventListener("keydown", e => {
+  if (e.key !== "Tab" || !e.ctrlKey || e.altKey || e.metaKey || !note) return;
+  e.preventDefault();
+  if (typing) return;
+  const way = e.shiftKey ? -1 : 1, s = note.sheets.length > 1 && note.sheets[pageNow()], now = performance.now();
+  if (s && s.w * scale <= innerWidth + 2) { if (now - tabbed < 150) return; tabbed = now; goPage(pageNow() + way); }
+  else { camX += way * 120 / scale; redraw(); }
+  if (drag) editMove({ clientX: drag.at[0], clientY: drag.at[1] });
+}, true);
 // 마우스 시험: 더보기 → '마우스 쓰는 법'을 펼쳐 둔 동안, 뷰어에 들어온 신호를 그대로 보여 줌
 {
   const box = $("mouse-log"), log = [];
   const show = t => { if (!box.closest("details").open) return; log.unshift(t); log.length = Math.min(log.length, 5); box.textContent = log.join("\n"); };
   addEventListener("wheel", e => show(`휠 좌우 ${Math.round(e.deltaX * 10) / 10} · 위아래 ${Math.round(e.deltaY * 10) / 10}${e.ctrlKey ? " · Ctrl" : ""}${e.shiftKey ? " · Shift" : ""}`), { capture: true, passive: true });
   addEventListener("pointerdown", e => { if (e.button) show("단추 " + (["왼쪽", "휠 누르기", "오른쪽", "옆 단추 뒤로", "옆 단추 앞으로"][e.button] || e.button)); }, true);
-  addEventListener("keydown", e => show("키 " + [e.ctrlKey && "Ctrl", e.altKey && "Alt", e.shiftKey && "Shift", e.metaKey && "Win", e.key].filter(Boolean).join("+")), true);
+  addEventListener("keydown", e => /^(Control|Shift|Alt|Meta)$/.test(e.key) || show("키 " + [e.ctrlKey && "Ctrl", e.altKey && "Alt", e.shiftKey && "Shift", e.metaKey && "Win", e.key].filter(Boolean).join("+")), true);
 }
 // 휠을 누르기만 하면: 전체 보기 ↔ 가리킨 곳을 보던 크기로
 let before = null;
